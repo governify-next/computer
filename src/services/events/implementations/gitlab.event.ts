@@ -21,7 +21,7 @@ const getItems = (fetchs: IFetch[]): IItemGitlab[] => {
 
 export const EV_HIST_REST_GITLAB_NON_MERGE_COMMITS_AUTHORED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_REST_GITLAB_NON_MERGE_COMMITS_AUTHORED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'GitLab Commits',
         description:
             'Non-merge commits authored within the current period window, on any branch. Optionally filtered by username.',
@@ -54,7 +54,7 @@ export const EV_HIST_REST_GITLAB_NON_MERGE_COMMITS_AUTHORED_BY_MEMBER: IEvent = 
 
 export const EV_HIST_GQL_GITLAB_OPENED_MERGE_REQUESTS_AUTHORED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITLAB_OPENED_MERGE_REQUESTS_AUTHORED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'GitLab Opened Merge Requests',
         description:
             'Merge requests created within the current period window. Optionally filtered by the merge request author.',
@@ -86,7 +86,7 @@ export const EV_HIST_GQL_GITLAB_OPENED_MERGE_REQUESTS_AUTHORED_BY_MEMBER: IEvent
 
 export const EV_HIST_GQL_GITLAB_MERGED_MERGE_REQUESTS_AUTHORED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITLAB_MERGED_MERGE_REQUESTS_AUTHORED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'GitLab Merged Merge Requests',
         description:
             'Merge requests merged within the current period window. Optionally filtered by the merge request author.',
@@ -119,7 +119,7 @@ export const EV_HIST_GQL_GITLAB_MERGED_MERGE_REQUESTS_AUTHORED_BY_MEMBER: IEvent
 
 export const EV_HIST_GQL_GITLAB_MERGE_REQUEST_COMMENTS_AUTHORED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITLAB_MERGE_REQUEST_COMMENTS_AUTHORED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'GitLab Merge Request Comments',
         description:
             'Comments posted on merge requests within the current period window. Optionally filtered by the comment author.',
@@ -157,7 +157,7 @@ export const EV_HIST_GQL_GITLAB_MERGE_REQUEST_COMMENTS_AUTHORED_BY_MEMBER: IEven
 
 export const EV_HIST_GQL_GITLAB_MERGE_REQUEST_APPROVALS_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITLAB_MERGE_REQUEST_APPROVALS_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'GitLab Merge Request Approvals',
         description:
             'Approvals submitted on merge requests within the current period window. Optionally filtered by the approver.',
@@ -196,7 +196,7 @@ export const EV_HIST_GQL_GITLAB_MERGE_REQUEST_APPROVALS_BY_MEMBER: IEvent = {
 
 export const EV_SNAP_REST_GITLAB_CLOSED_ISSUES_ASSIGNED_TO_MEMBER: IEvent = {
     id: 'EV_SNAP_REST_GITLAB_CLOSED_ISSUES_ASSIGNED_TO_MEMBER',
-    moreInfo: {
+    info: {
         title: 'GitLab Closed Work Items',
         description:
             'Work items of any type (issue, task, incident, test case) closed within the current period window. Optionally filtered by assignee.',

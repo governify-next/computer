@@ -632,7 +632,7 @@ components:
                     type: string
                     description: Registered event identifier supplied as free text.
                     example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
-                moreInfo:
+                info:
                     type: object
                     additionalProperties: false
                     properties:
@@ -664,7 +664,7 @@ components:
                     description: Stringified process function for documentation/debugging.
             required:
                 - id
-                - moreInfo
+                - info
                 - fetcherIds
                 - processConfigSchema
                 - processScript

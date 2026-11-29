@@ -36,7 +36,7 @@ const getGithubIssuesMatchingZenhubIssues = (
 
 export const EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER: IEvent = {
     id: 'EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER',
-    moreInfo: {
+    info: {
         title: 'ZenHub Issues by Column',
         description:
             'Number of issues in the specified ZenHub columns. Supports filtering by creation date and optionally by assignee.',
@@ -68,7 +68,7 @@ export const EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_
 
 export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN: IEvent = {
     id: 'EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN',
-    moreInfo: {
+    info: {
         title: 'ZenHub Issues by Column with Associated Branches',
         description:
             'Number of ZenHub issues in the specified columns that have at least one branch linked in GitHub.',
@@ -95,7 +95,7 @@ export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN: 
 export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_CREATED_AFTER_DATE: IEvent =
     {
         id: 'EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_CREATED_AFTER_DATE',
-        moreInfo: {
+        info: {
             title: 'ZenHub Issues by Column with Associated Pull Requests by Status',
             description:
                 'Number of ZenHub issues in the specified columns that have at least one associated pull request in the specified PR state.',
@@ -140,7 +140,7 @@ export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STA
 // Esto se puede resolver con algoritmos como maximum matching.
 export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN: IEvent = {
     id: 'EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN',
-    moreInfo: {
+    info: {
         title: 'ZenHub Issues with Different Branches',
         description:
             'Number of ZenHub issues in the specified columns that contribute at least one branch not already seen in previous matching issues.',
@@ -185,7 +185,7 @@ export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_B
 
 export const EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER: IEvent = {
     id: 'EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER',
-    moreInfo: {
+    info: {
         title: 'ZenHub Issues by Column Assigned to Member Filtered by Update Date',
         description:
             'Number of ZenHub issues in the specified columns assigned to a specific member whose updatedAt timestamp falls within the current period window.',

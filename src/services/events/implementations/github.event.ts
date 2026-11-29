@@ -168,7 +168,7 @@ const isIssueAssociatedToPullRequestByStatusTimeline = (
 
 export const EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IEvent = {
     id: 'EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE',
-    moreInfo: {
+    info: {
         title: 'Issues by Status',
         description:
             'Number of issues in the specified status columns of the GitHub ProjectV2 boards associated with the repository. Optionally filtered by assigned usernames and issue type.',
@@ -200,7 +200,7 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IE
 
 export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN_BY_TYPE: IEvent = {
     id: 'EV_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN_BY_TYPE',
-    moreInfo: {
+    info: {
         title: 'Issues by Status with Associated Branches',
         description:
             'Number of issues in the specified status columns of the GitHub ProjectV2 that have at least one branch linked to them. Optionally filtered by issue type.',
@@ -226,7 +226,7 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN_BY_TYPE: IEvent =
 
 export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE: IEvent = {
     id: 'EV_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE',
-    moreInfo: {
+    info: {
         title: 'Issues by Status with Associated Pull Requests by PR State',
         description:
             'Number of issues in the specified status columns of the GitHub ProjectV2 that have at least one associated pull request in the specified PR state. Optionally filtered by issue type.',
@@ -257,7 +257,7 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY
 
 export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN_BY_TYPE: IEvent = {
     id: 'EV_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN_BY_TYPE',
-    moreInfo: {
+    info: {
         title: 'Distinct Branches by Status',
         description:
             'Number of issues in the specified status columns of the GitHub ProjectV2 that contribute at least one branch not already seen in previous matching issues. Optionally filtered by issue type.',
@@ -299,7 +299,7 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN_BY_TYPE
 export const EV_SNAP_GQL_GITHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IEvent =
     {
         id: 'EV_SNAP_GQL_GITHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE',
-        moreInfo: {
+        info: {
             title: 'Issues by Status Assigned to Member Filtered by Period',
             description:
                 'Number of issues in the specified status columns of the GitHub ProjectV2 assigned to specific members whose last update falls within the current period window. Optionally filtered by issue type.',
@@ -340,7 +340,7 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_M
 
 export const EV_HIST_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IEvent = {
     id: 'EV_HIST_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE',
-    moreInfo: {
+    info: {
         title: 'Issues by Status',
         description:
             'Number of issues in the specified status columns of the GitHub ProjectV2 boards associated with the repository. Optionally filtered by assigned usernames and issue type.',
@@ -372,7 +372,7 @@ export const EV_HIST_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IE
 
 export const EV_HIST_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE: IEvent = {
     id: 'EV_HIST_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE',
-    moreInfo: {
+    info: {
         title: 'Issues by Status with Associated Pull Requests by PR State',
         description:
             'Number of issues in the specified status columns of the GitHub ProjectV2 that have at least one associated pull request in the specified PR state. Optionally filtered by issue type.',
@@ -404,7 +404,7 @@ export const EV_HIST_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY
 export const EV_HIST_GQL_GITHUB_ISSUES_MOVED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IEvent =
     {
         id: 'EV_HIST_GQL_GITHUB_ISSUES_MOVED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE',
-        moreInfo: {
+        info: {
             title: 'Issues by Status Assigned to Member Filtered by Period',
             description:
                 'Number of issues in the specified status columns of the GitHub ProjectV2 assigned to specific members whose status events timestamp falls within the current period window. Optionally filtered by issue type.',
@@ -440,7 +440,7 @@ export const EV_HIST_GQL_GITHUB_ISSUES_MOVED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEM
 
 export const EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'Merged Pull Requests',
         description:
             'Number of pull requests merged within the current period window. Optionally filtered by the user who performed the merge.',
@@ -474,7 +474,7 @@ export const EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER: IEvent = 
 export const EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGED_BY_MEMBER: IEvent =
     {
         id: 'EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGED_BY_MEMBER',
-        moreInfo: {
+        info: {
             title: 'Merged Pull Requests by Review State',
             description:
                 'Number of pull requests merged within the current period window that have at least one review in the specified state. Optionally filtered by the user who performed the merge.',
@@ -519,7 +519,7 @@ export const EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGE
 
 export const EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'Reviewable Pull Requests from Others',
         description:
             'Number of pull requests authored by other team members that were reviewable during the current period window: either currently OPEN, or MERGED with a lifetime overlapping the window.',
@@ -568,7 +568,7 @@ export const EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER:
 
 export const EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER: IEvent = {
     id: 'EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER',
-    moreInfo: {
+    info: {
         title: 'Pull Requests from Others with Participation by Member',
         description:
             'Number of pull requests authored by other team members, reviewable during the current period window, where the specified member left at least one comment or one review with text during the window.',
