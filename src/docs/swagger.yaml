@@ -678,7 +678,7 @@ components:
                     type: string
                     description: Registered aggregator type supplied as free text.
                     example: count
-                moreInfo:
+                info:
                     type: object
                     additionalProperties: false
                     properties:
@@ -704,7 +704,7 @@ components:
                     description: Stringified aggregate function for documentation/debugging.
             required:
                 - type
-                - moreInfo
+                - info
                 - aggregatorConfigSchema
                 - aggregateScript
 

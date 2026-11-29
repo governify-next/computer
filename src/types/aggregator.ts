@@ -3,7 +3,7 @@ import { IAggregationResult } from './aggregationResult.js';
 
 export interface IAggregator {
     type: string;
-    moreInfo: {
+    info: {
         title: string;
         description: string;
         example: string;
