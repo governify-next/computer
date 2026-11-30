@@ -24,9 +24,9 @@ export const EV_HIST_REST_GITLAB_NON_MERGE_COMMITS_AUTHORED_BY_MEMBER: IEvent = 
     info: {
         title: 'GitLab Commits',
         description:
-            'Non-merge commits authored within the current period window, on any branch. Optionally filtered by username.',
+            'Non-merge commits authored within the current period window, on any branch. Optionally filtered by author.',
         example:
-            'If username is "alice" and she authored 5 commits this week, 1 of them a merge commit, the metric value would be 4.',
+            'With a weekly window, if username is "alice", from A (by alice this week), B (merge commit by alice this week) and C (by bob this week) the event returns A.',
     },
     fetcherIds: ['FT_HIST_REST_GITLAB_COMMITS'],
     processConfigSchema: z.object({
@@ -57,9 +57,9 @@ export const EV_HIST_GQL_GITLAB_OPENED_MERGE_REQUESTS_AUTHORED_BY_MEMBER: IEvent
     info: {
         title: 'GitLab Opened Merge Requests',
         description:
-            'Merge requests created within the current period window. Optionally filtered by the merge request author.',
+            'Merge requests created within the current period window. Optionally filtered by author.',
         example:
-            'If username is "alice" and she created 3 merge requests this week, 1 of them already merged and 1 closed without merging, the metric value would be 3.',
+            'With a weekly window, if username is "alice", from !1 (opened by alice this week, already merged), !2 (opened by alice last week) and !3 (opened by bob this week) the event returns !1.',
     },
     fetcherIds: ['FT_HIST_GQL_GITLAB_MERGE_REQUESTS'],
     processConfigSchema: z.object({
@@ -89,9 +89,9 @@ export const EV_HIST_GQL_GITLAB_MERGED_MERGE_REQUESTS_AUTHORED_BY_MEMBER: IEvent
     info: {
         title: 'GitLab Merged Merge Requests',
         description:
-            'Merge requests merged within the current period window. Optionally filtered by the merge request author.',
+            'Merge requests merged within the current period window. Optionally filtered by author.',
         example:
-            'If username is "alice" and 2 of her merge requests were merged this week, 1 of them by bob, the metric value would be 2.',
+            'With a weekly window, if username is "alice", from !1 (by alice, merged by bob this week), !2 (by alice, still open) and !3 (by bob, merged this week) the event returns !1.',
     },
     fetcherIds: ['FT_HIST_GQL_GITLAB_MERGE_REQUESTS'],
     processConfigSchema: z.object({
@@ -122,9 +122,9 @@ export const EV_HIST_GQL_GITLAB_MERGE_REQUEST_COMMENTS_AUTHORED_BY_MEMBER: IEven
     info: {
         title: 'GitLab Merge Request Comments',
         description:
-            'Comments posted on merge requests within the current period window. Optionally filtered by the comment author.',
+            'Comments posted on merge requests within the current period window. Optionally filtered by author.',
         example:
-            'If username is "alice" and she posted 3 comments this week, 2 of them on the same merge request and 1 on her own merge request, the metric value would be 3.',
+            'With a weekly window, if username is "alice" and this week she posted 2 comments on !1 and 1 on !2 while bob posted 1 on !1, the event returns her 3 comments.',
     },
     fetcherIds: ['FT_HIST_GQL_GITLAB_MERGE_REQUESTS'],
     processConfigSchema: z.object({
@@ -160,9 +160,9 @@ export const EV_HIST_GQL_GITLAB_MERGE_REQUEST_APPROVALS_BY_MEMBER: IEvent = {
     info: {
         title: 'GitLab Merge Request Approvals',
         description:
-            'Approvals submitted on merge requests within the current period window. Optionally filtered by the approver.',
+            'Approvals submitted on merge requests within the current period window. Optionally filtered by approver.',
         example:
-            'If username is "alice" and she approved 2 merge requests this week, then revoked 1 of the approvals, the metric value would be 2.',
+            'With a weekly window, if username is "alice" and this week she approved !1 and !2, later revoking !2, while bob approved !3, the event returns her 2 approvals.',
     },
     fetcherIds: ['FT_HIST_GQL_GITLAB_MERGE_REQUESTS'],
     processConfigSchema: z.object({
@@ -199,9 +199,9 @@ export const EV_SNAP_REST_GITLAB_CLOSED_ISSUES_ASSIGNED_TO_MEMBER: IEvent = {
     info: {
         title: 'GitLab Closed Work Items',
         description:
-            'Work items of any type (issue, task, incident, test case) closed within the current period window. Optionally filtered by assignee.',
+            'Work items of any type closed within the current period window. Optionally filtered by assignee.',
         example:
-            'If username is "alice" and 3 work items assigned to her were closed this week, 1 of them by bob, the metric value would be 3.',
+            'With a weekly window, if username is "alice", from #1 (assigned to alice, closed by bob this week), #2 (assigned to alice, open) and #3 (assigned to bob, closed this week) the event returns #1.',
     },
     fetcherIds: ['FT_SNAP_REST_GITLAB_ISSUES'],
     processConfigSchema: z.object({

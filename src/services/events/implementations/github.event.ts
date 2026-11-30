@@ -171,9 +171,9 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IE
     info: {
         title: 'Issues by Status',
         description:
-            'Number of issues in the specified status columns of the GitHub ProjectV2 boards associated with the repository. Optionally filtered by assigned usernames and issue type.',
+            'Issues in the specified status columns of the GitHub ProjectV2. Optionally filtered by assignees and issue type.',
         example:
-            'If columns is ["In Progress"] and usernames contains ["alice"], only issues in that column assigned to alice are counted.',
+            'If columns is ["In Progress"], type is "Task" and usernames is ["alice"], from #1 (In Progress, Task, alice), #2 (In Progress, Bug, alice), #3 (Done, Task, alice) and #4 (In Progress, Task, bob) the event returns #1.',
     },
     fetcherIds: ['FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS'],
     processConfigSchema: z.object({
@@ -203,9 +203,9 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN_BY_TYPE: IEvent =
     info: {
         title: 'Issues by Status with Associated Branches',
         description:
-            'Number of issues in the specified status columns of the GitHub ProjectV2 that have at least one branch linked to them. Optionally filtered by issue type.',
+            'Issues in the specified status columns of the GitHub ProjectV2 with at least one linked branch. Optionally filtered by issue type.',
         example:
-            'If columns is ["In Progress"], 5 issues are in that column and 3 have an associated branch, the metric value would be 3.',
+            'If columns is ["In Progress"], from #1 (In Progress, with branch), #2 (In Progress, no branch) and #3 (Done, with branch) the event returns #1.',
     },
     fetcherIds: ['FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS'],
     processConfigSchema: z.object({
@@ -227,11 +227,11 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN_BY_TYPE: IEvent =
 export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE: IEvent = {
     id: 'EV_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE',
     info: {
-        title: 'Issues by Status with Associated Pull Requests by PR State',
+        title: 'Issues by Status with Associated Pull Requests by Pull Request State',
         description:
-            'Number of issues in the specified status columns of the GitHub ProjectV2 that have at least one associated pull request in the specified PR state. Optionally filtered by issue type.',
+            'Issues in the specified status columns of the GitHub ProjectV2 with at least one associated pull request in the specified state. Optionally filtered by issue type.',
         example:
-            'If columns is ["In Review"], status is "OPEN", 4 issues are in that column and 3 have an OPEN PR, the metric value would be 3.',
+            'If columns is ["In Review"] and status is "OPEN", from #1 (In Review, open PR), #2 (In Review, merged PR) and #3 (Done, open PR) the event returns #1.',
     },
     fetcherIds: ['FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS'],
     processConfigSchema: z.object({
@@ -260,9 +260,9 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN_BY_TYPE
     info: {
         title: 'Distinct Branches by Status',
         description:
-            'Number of issues in the specified status columns of the GitHub ProjectV2 that contribute at least one branch not already seen in previous matching issues. Optionally filtered by issue type.',
+            'Issues in the specified status columns of the GitHub ProjectV2 that link at least one branch not already linked by a previous issue. Optionally filtered by issue type.',
         example:
-            'If columns is ["In Progress"] with issues is1->[feat/a], is2->[feat/a] and is3->[feat/b], the metric value would be 2.',
+            'If columns is ["In Progress"], from #1 (feat/a), #2 (feat/a) and #3 (feat/b), all In Progress, the event returns #1 and #3.',
     },
     fetcherIds: ['FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS'],
     processConfigSchema: z.object({
@@ -302,9 +302,9 @@ export const EV_SNAP_GQL_GITHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_M
         info: {
             title: 'Issues by Status Assigned to Member Filtered by Period',
             description:
-                'Number of issues in the specified status columns of the GitHub ProjectV2 assigned to specific members whose last update falls within the current period window. Optionally filtered by issue type.',
+                'Issues in the specified status columns of the GitHub ProjectV2, assigned to the given usernames and updated within the current period window. Optionally filtered by issue type.',
             example:
-                'If columns is ["Done", "Closed"] and the member updated 3 issues during the current week, the metric value would be 3.',
+                'With a weekly window, if columns is ["Done"] and usernames is ["alice"], from #1 (Done, alice, updated this week), #2 (Done, alice, updated last week) and #3 (Done, bob, updated this week) the event returns #1.',
         },
         fetcherIds: ['FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS'],
         processConfigSchema: z.object({
@@ -343,9 +343,9 @@ export const EV_HIST_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IE
     info: {
         title: 'Issues by Status',
         description:
-            'Number of issues in the specified status columns of the GitHub ProjectV2 boards associated with the repository. Optionally filtered by assigned usernames and issue type.',
+            'Issues in the specified status columns of the GitHub ProjectV2 at the evaluation date. Optionally filtered by assignees and issue type.',
         example:
-            'If columns is ["In Progress"] and usernames contains ["alice"], only issues in that column assigned to alice are counted.',
+            'If columns is ["In Progress"] and usernames is ["alice"], from #1 (In Progress, alice), #2 (moved to Done before the date, alice) and #3 (In Progress, unassigned from alice before the date) the event returns #1.',
     },
     fetcherIds: ['FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS'],
     processConfigSchema: z.object({
@@ -373,11 +373,11 @@ export const EV_HIST_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE: IE
 export const EV_HIST_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE: IEvent = {
     id: 'EV_HIST_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_BY_TYPE',
     info: {
-        title: 'Issues by Status with Associated Pull Requests by PR State',
+        title: 'Issues by Status with Associated Pull Requests by Pull Request State',
         description:
-            'Number of issues in the specified status columns of the GitHub ProjectV2 that have at least one associated pull request in the specified PR state. Optionally filtered by issue type.',
+            'Issues in the specified status columns of the GitHub ProjectV2 at the evaluation date with at least one associated pull request in the specified state. Optionally filtered by issue type.',
         example:
-            'If columns is ["In Review"], status is "OPEN", 4 issues are in that column and 3 have an OPEN PR, the metric value would be 3.',
+            'If columns is ["In Review"] and status is "OPEN", from #1 (In Review, open PR), #2 (In Review, PR merged before the date) and #3 (In Review, PR disconnected) the event returns #1.',
     },
     fetcherIds: ['FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS'],
     processConfigSchema: z.object({
@@ -407,9 +407,9 @@ export const EV_HIST_GQL_GITHUB_ISSUES_MOVED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEM
         info: {
             title: 'Issues by Status Assigned to Member Filtered by Period',
             description:
-                'Number of issues in the specified status columns of the GitHub ProjectV2 assigned to specific members whose status events timestamp falls within the current period window. Optionally filtered by issue type.',
+                'Issues of the GitHub ProjectV2 assigned to the given usernames whose last move within the current period window was to one of the specified columns. Optionally filtered by issue type.',
             example:
-                'If columns is ["Done", "Closed"] and the member updated 3 issues during the current week, the metric value would be 3.',
+                'With a weekly window, if columns is ["Done"] and usernames is ["alice"], from #1 (moved to Done this week, alice), #2 (moved to Done last week, alice) and #3 (moved to Done this week, bob) the event returns #1.',
         },
         fetcherIds: ['FT_HIST_GQL_GITHUB_PROJECTV2_ITEMS'],
         processConfigSchema: z.object({
@@ -443,9 +443,9 @@ export const EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER: IEvent = 
     info: {
         title: 'Merged Pull Requests',
         description:
-            'Number of pull requests merged within the current period window. Optionally filtered by the user who performed the merge.',
+            'Pull requests merged within the current period window. Optionally filtered by the user who performed the merge.',
         example:
-            'If 10 PRs were merged this week and username is "alice", only the PRs merged by alice are counted.',
+            'With a weekly window, if username is "alice", from #1 (merged by alice this week), #2 (merged by bob this week) and #3 (merged by alice last week) the event returns #1.',
     },
     fetcherIds: ['FT_HIST_GQL_GITHUB_PULL_REQUESTS'],
     processConfigSchema: z.object({
@@ -477,9 +477,9 @@ export const EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGE
         info: {
             title: 'Merged Pull Requests by Review State',
             description:
-                'Number of pull requests merged within the current period window that have at least one review in the specified state. Optionally filtered by the user who performed the merge.',
+                'Pull requests merged within the current period window with at least one review in the specified state. Optionally filtered by the user who performed the merge.',
             example:
-                'If 10 PRs were merged this week, reviewState is "APPROVED" and username is "alice", only the PRs merged by alice with at least one approved review are counted.',
+                'With a weekly window, if reviewState is "APPROVED" and username is "alice", from #1 (merged by alice this week, approved), #2 (merged by alice this week, only commented) and #3 (merged by bob this week, approved) the event returns #1.',
         },
         fetcherIds: ['FT_HIST_GQL_GITHUB_PULL_REQUESTS'],
         processConfigSchema: z.object({
@@ -522,9 +522,9 @@ export const EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER:
     info: {
         title: 'Reviewable Pull Requests from Others',
         description:
-            'Number of pull requests authored by other team members that were reviewable during the current period window: either currently OPEN, or MERGED with a lifetime overlapping the window.',
+            'Pull requests not authored by the specified member that were open at some point during the current period window.',
         example:
-            'If username is "alice", the window is this week, and there are 8 PRs by others, 3 OPEN and 5 MERGED of which 4 overlapped the window, the metric value would be 7.',
+            'With a weekly window, if username is "alice", from #1 (by bob, open), #2 (by bob, merged this week), #3 (by bob, merged last week) and #4 (by alice, open) the event returns #1 and #2.',
     },
     fetcherIds: ['FT_HIST_GQL_GITHUB_PULL_REQUESTS'],
     processConfigSchema: z.object({
@@ -571,9 +571,9 @@ export const EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_B
     info: {
         title: 'Pull Requests from Others with Participation by Member',
         description:
-            'Number of pull requests authored by other team members, reviewable during the current period window, where the specified member left at least one comment or one review with text during the window.',
+            'Pull requests not authored by the specified member, open at some point during the current period window, where the member left a comment or a review with text within the window.',
         example:
-            'If username is "alice", there are 7 reviewable PRs from others, and alice commented on 3 of them during the window, the metric value would be 3.',
+            'With a weekly window, if username is "alice", from #1 (by bob, commented by alice this week), #2 (by bob, approved by alice without text) and #3 (by alice, commented by alice) the event returns #1.',
     },
     fetcherIds: ['FT_HIST_GQL_GITHUB_PULL_REQUESTS'],
     processConfigSchema: z.object({

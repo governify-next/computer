@@ -641,10 +641,10 @@ components:
                             example: GitHub Issues by Column
                         description:
                             type: string
-                            example: Number of issues in the specified GitHub project columns.
+                            example: Issues in the specified GitHub project columns.
                         example:
                             type: string
-                            example: If the Done column contains 10 issues, the metric value would be 10.
+                            example: If columns is ["Done"], from #1 (Done) and #2 (In Progress) the event returns #1.
                     required:
                         - title
                         - description
