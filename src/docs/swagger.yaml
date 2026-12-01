@@ -366,11 +366,12 @@ components:
             required: true
             description: |
                 Event identifier supplied as free text so newly registered events can be used.
-                Current examples include `EV_GITHUB_ISSUES_BY_COLUMN`, `EV_GITHUB_PR_MERGED`,
-                `EV_ZENHUB_ISSUES_BY_COLUMN`, and `EV_BLUEJAY_LOGS_BY_LEVEL`.
+                Current examples include `EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE`,
+                `EV_HIST_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE`, `EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER`,
+                `EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER`, `EV_HIST_REST_GITLAB_NON_MERGE_COMMITS_AUTHORED_BY_MEMBER`, and `EV_BLUEJAY_LOGS_BY_LEVEL`.
             schema:
                 type: string
-                example: EV_GITHUB_ISSUES_BY_COLUMN
+                example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
         expand:
             name: expand
             in: query
@@ -630,8 +631,8 @@ components:
                 id:
                     type: string
                     description: Registered event identifier supplied as free text.
-                    example: EV_GITHUB_ISSUES_BY_COLUMN
-                moreInfo:
+                    example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
+                info:
                     type: object
                     additionalProperties: false
                     properties:
@@ -640,10 +641,10 @@ components:
                             example: GitHub Issues by Column
                         description:
                             type: string
-                            example: Number of issues in the specified GitHub project columns.
+                            example: Issues in the specified GitHub project columns.
                         example:
                             type: string
-                            example: If the Done column contains 10 issues, the metric value would be 10.
+                            example: If columns is ["Done"], from #1 (Done) and #2 (In Progress) the event returns #1.
                     required:
                         - title
                         - description
@@ -653,7 +654,7 @@ components:
                     items:
                         type: string
                     example:
-                        - FT_GQL_GITHUB_PROJECTV2_ITEMS
+                        - FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
                 processConfigSchema:
                     type: object
                     description: Serialized zod schema used to validate processConfig.
@@ -663,7 +664,7 @@ components:
                     description: Stringified process function for documentation/debugging.
             required:
                 - id
-                - moreInfo
+                - info
                 - fetcherIds
                 - processConfigSchema
                 - processScript
@@ -677,7 +678,7 @@ components:
                     type: string
                     description: Registered aggregator type supplied as free text.
                     example: count
-                moreInfo:
+                info:
                     type: object
                     additionalProperties: false
                     properties:
@@ -703,7 +704,7 @@ components:
                     description: Stringified aggregate function for documentation/debugging.
             required:
                 - type
-                - moreInfo
+                - info
                 - aggregatorConfigSchema
                 - aggregateScript
 
@@ -713,14 +714,14 @@ components:
                 fetcherId:
                     type: string
                     description: Fetcher identifier supplied as free text.
-                    example: FT_GQL_GITHUB_PROJECTV2_ITEMS
+                    example: FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
                 fetcherConfig:
                     type: object
                     additionalProperties: true
                     example:
-                        owner: governify
-                        repository: computer
-                        token: github_pat_example
+                        projectIds:
+                            - PVT_kwDOBexample
+                        installationId: 12345678
             required:
                 - fetcherId
                 - fetcherConfig
@@ -730,7 +731,7 @@ components:
             properties:
                 fetcherId:
                     type: string
-                    example: FT_GQL_GITHUB_PROJECTV2_ITEMS
+                    example: FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
                 fetcherConfig:
                     type: object
                     additionalProperties: true
@@ -871,7 +872,7 @@ components:
                         additionalProperties: true
                 eventId:
                     type: string
-                    example: EV_GITHUB_ISSUES_BY_COLUMN
+                    example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
                 date:
                     type: string
                     format: date-time
@@ -905,7 +906,7 @@ components:
                         additionalProperties: true
                 eventId:
                     type: string
-                    example: EV_GITHUB_ISSUES_BY_COLUMN
+                    example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
                 date:
                     type: string
                     format: date-time
@@ -938,7 +939,7 @@ components:
                     example: processConfig
                 fetcherId:
                     type: string
-                    example: FT_GQL_GITHUB_PROJECTV2_ITEMS
+                    example: FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
                 code:
                     type: string
                     example: invalid_type
@@ -1062,7 +1063,7 @@ components:
                         eventId:
                             type: string
                             description: Event identifier supplied as free text.
-                            example: EV_GITHUB_ISSUES_BY_COLUMN
+                            example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
                         window:
                             $ref: '#/components/schemas/Window'
                         fetcherConfigs:
@@ -1125,7 +1126,7 @@ components:
                             properties:
                                 eventId:
                                     type: string
-                                    example: EV_GITHUB_ISSUES_BY_COLUMN
+                                    example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
                                 fetcherConfigs:
                                     type: array
                                     description: |

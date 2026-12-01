@@ -4,7 +4,7 @@ import * as pathResolverUtil from '../utils/pathResolver.util.js';
 
 export const count: IAggregator = {
     type: 'count',
-    moreInfo: {
+    info: {
         title: 'Count',
         description: 'Counts the number of main events.',
         example: 'If there are 5 main events, the value will be 5.',
@@ -18,7 +18,7 @@ export const count: IAggregator = {
 
 export const average: IAggregator = {
     type: 'average',
-    moreInfo: {
+    info: {
         title: 'Average',
         description: 'Calculates the average of a specified numeric field from the events.',
         example:
@@ -47,7 +47,7 @@ export const average: IAggregator = {
 
 export const sum: IAggregator = {
     type: 'sum',
-    moreInfo: {
+    info: {
         title: 'Sum',
         description: 'Calculates the sum of a specified numeric field from the events.',
         example:
@@ -75,7 +75,7 @@ export const sum: IAggregator = {
 
 export const max: IAggregator = {
     type: 'max',
-    moreInfo: {
+    info: {
         title: 'Max',
         description: 'Finds the maximum value of a specified numeric field from the events.',
         example:
@@ -103,7 +103,7 @@ export const max: IAggregator = {
 
 export const min: IAggregator = {
     type: 'min',
-    moreInfo: {
+    info: {
         title: 'Min',
         description: 'Finds the minimum value of a specified numeric field from the events.',
         example:
@@ -131,7 +131,7 @@ export const min: IAggregator = {
 
 export const median: IAggregator = {
     type: 'median',
-    moreInfo: {
+    info: {
         title: 'Median',
         description: 'Calculates the median of a specified numeric field from the events.',
         example:
