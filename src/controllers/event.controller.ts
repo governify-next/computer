@@ -1,12 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import { sendSuccess } from '../utils/standardResponse.js';
+import { serializeEvent } from '../utils/event.util.js';
 import * as eventService from '../services/events/event.service.js';
 import { TemporalMode } from '../types/temporal.js';
 
 export const getEvents = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const events = await eventService.getEvents();
-        return sendSuccess(res, { data: events, message: 'Events retrieved' });
+        return sendSuccess(res, { data: events.map(serializeEvent), message: 'Events retrieved' });
     } catch (err) {
         next(err);
     }
@@ -16,7 +17,7 @@ export const getEventById = async (req: Request, res: Response, next: NextFuncti
     try {
         const { eventId } = req.params;
         const event = await eventService.getEventById(eventId);
-        return sendSuccess(res, { data: event, message: 'Event retrieved' });
+        return sendSuccess(res, { data: serializeEvent(event), message: 'Event retrieved' });
     } catch (err) {
         next(err);
     }
