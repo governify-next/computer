@@ -657,7 +657,7 @@ components:
                         - FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
                 processConfigSchema:
                     type: object
-                    description: Serialized zod schema used to validate processConfig.
+                    description: JSON Schema of processConfig, generated from its Zod schema.
                     additionalProperties: true
                 processScript:
                     type: string
