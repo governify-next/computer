@@ -7,11 +7,11 @@ import { GithubIssue, ZenhubData, ZenhubIssue } from '../../../types/zenhub.even
 import { columnsSchema, pullRequestStatusSchema, usernameSchema } from '../../../types/schema.js';
 
 const getZenhubData = (fetchs: IFetch[]): ZenhubData => {
-    return getFetchByFetcherId('FT_GQL_ZENHUB_ISSUES', fetchs).data as ZenhubData;
+    return getFetchByFetcherId('FT_SNAP_GQL_ZENHUB_ISSUES', fetchs).data as ZenhubData;
 };
 
 const getGithubIssues = (fetchs: IFetch[]): GithubIssue[] => {
-    return getFetchByFetcherId('FT_GQL_GITHUB_ISSUES', fetchs).data as GithubIssue[];
+    return getFetchByFetcherId('FT_SNAP_GQL_GITHUB_ISSUES', fetchs).data as GithubIssue[];
 };
 
 const getZenhubIssuesByColumns = (zenhubData: ZenhubData, columns: string[]): ZenhubIssue[] => {
@@ -34,16 +34,16 @@ const getGithubIssuesMatchingZenhubIssues = (
     );
 };
 
-export const EV_ZENHUB_ISSUES_BY_COLUMN: IEvent = {
-    id: 'EV_ZENHUB_ISSUES_BY_COLUMN',
-    moreInfo: {
+export const EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER: IEvent = {
+    id: 'EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER',
+    info: {
         title: 'ZenHub Issues by Column',
         description:
-            'Number of issues in the specified ZenHub columns. Supports filtering by creation date and optionally by assignee.',
+            'Issues in the specified ZenHub columns. Optionally filtered by creation date and assignee.',
         example:
-            'If columns is ["In Progress"] and there are 5 issues in that columns, the metric value would be 5.',
+            'If columns is ["In Progress"] and username is "alice", from #1 (In Progress, alice), #2 (In Progress, bob) and #3 (Done, alice) the event returns #1.',
     },
-    fetcherIds: ['FT_GQL_ZENHUB_ISSUES'],
+    fetcherIds: ['FT_SNAP_GQL_ZENHUB_ISSUES'],
     processConfigSchema: z.object({
         columns: columnsSchema,
         afterCreatedAt: z.iso.datetime().optional(),
@@ -66,16 +66,16 @@ export const EV_ZENHUB_ISSUES_BY_COLUMN: IEvent = {
     },
 };
 
-export const EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES: IEvent = {
-    id: 'EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES',
-    moreInfo: {
+export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN: IEvent = {
+    id: 'EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN',
+    info: {
         title: 'ZenHub Issues by Column with Associated Branches',
         description:
-            'Number of ZenHub issues in the specified columns that have at least one branch linked in GitHub.',
+            'GitHub issues in the specified ZenHub columns with at least one linked branch.',
         example:
-            'If columns is ["In Progress"], 5 issues are in that pipeline and 3 have an associated branch in GitHub, the metric value would be 3.',
+            'If columns is ["In Progress"], from #1 (In Progress, with branch), #2 (In Progress, no branch) and #3 (Done, with branch) the event returns #1.',
     },
-    fetcherIds: ['FT_GQL_ZENHUB_ISSUES', 'FT_GQL_GITHUB_ISSUES'],
+    fetcherIds: ['FT_SNAP_GQL_ZENHUB_ISSUES', 'FT_SNAP_GQL_GITHUB_ISSUES'],
     processConfigSchema: z.object({
         columns: columnsSchema,
     }),
@@ -92,58 +92,62 @@ export const EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES: IEvent = {
     },
 };
 
-export const EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_PULL_REQUESTS_BY_STATUS: IEvent = {
-    id: 'EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_PULL_REQUESTS_BY_STATUS',
-    moreInfo: {
-        title: 'ZenHub Issues by Column with Associated Pull Requests by Status',
-        description:
-            'Number of ZenHub issues in the specified columns that have at least one associated pull request in the specified PR state.',
-        example:
-            'If columns is ["In Review"], 4 issues are in that column and 3 have an OPEN PR associated, the metric value would be 3.',
-    },
-    fetcherIds: ['FT_GQL_ZENHUB_ISSUES', 'FT_GQL_GITHUB_ISSUES'],
-    processConfigSchema: z.object({
-        columns: columnsSchema,
-        status: pullRequestStatusSchema,
-        afterCreatedAt: z.iso.datetime().optional(),
-    }),
-    process(_date, _window, fetchs, processConfig): Record<string, unknown>[] {
-        const { columns, afterCreatedAt } = processConfig as {
-            columns: string[];
-            afterCreatedAt?: string;
-        };
-        const zenhubData = getZenhubData(fetchs);
-        const githubIssues = getGithubIssues(fetchs);
-        const zenhubIssues = getZenhubIssuesByColumns(zenhubData, columns);
-        const matchedGithubIssues = getGithubIssuesMatchingZenhubIssues(githubIssues, zenhubIssues);
-        let filteredIssues = matchedGithubIssues.filter((issue) =>
-            issue.closedByPullRequestsReferences.nodes.some(
-                (pr) => pr.state === processConfig.status,
-            ),
-        );
-        if (afterCreatedAt) {
-            const afterDate = new Date(afterCreatedAt);
-            filteredIssues = filteredIssues.filter(
-                (issue) => new Date(issue.createdAt) >= afterDate,
+export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_CREATED_AFTER_DATE: IEvent =
+    {
+        id: 'EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_CREATED_AFTER_DATE',
+        info: {
+            title: 'ZenHub Issues by Column with Associated Pull Requests by Status',
+            description:
+                'GitHub issues in the specified ZenHub columns with at least one associated pull request in the specified state. Optionally filtered by creation date.',
+            example:
+                'If columns is ["In Review"] and status is "OPEN", from #1 (In Review, open PR), #2 (In Review, merged PR) and #3 (Done, open PR) the event returns #1.',
+        },
+        fetcherIds: ['FT_SNAP_GQL_ZENHUB_ISSUES', 'FT_SNAP_GQL_GITHUB_ISSUES'],
+        processConfigSchema: z.object({
+            columns: columnsSchema,
+            status: pullRequestStatusSchema,
+            afterCreatedAt: z.iso.datetime().optional(),
+        }),
+        process(_date, _window, fetchs, processConfig): Record<string, unknown>[] {
+            const { columns, afterCreatedAt } = processConfig as {
+                columns: string[];
+                afterCreatedAt?: string;
+            };
+            const zenhubData = getZenhubData(fetchs);
+            const githubIssues = getGithubIssues(fetchs);
+            const zenhubIssues = getZenhubIssuesByColumns(zenhubData, columns);
+            const matchedGithubIssues = getGithubIssuesMatchingZenhubIssues(
+                githubIssues,
+                zenhubIssues,
             );
-        }
-        return filteredIssues;
-    },
-};
+            let filteredIssues = matchedGithubIssues.filter((issue) =>
+                issue.closedByPullRequestsReferences.nodes.some(
+                    (pr) => pr.state === processConfig.status,
+                ),
+            );
+            if (afterCreatedAt) {
+                const afterDate = new Date(afterCreatedAt);
+                filteredIssues = filteredIssues.filter(
+                    (issue) => new Date(issue.createdAt) >= afterDate,
+                );
+            }
+            return filteredIssues;
+        },
+    };
 
 // TODO: el sistema actual (legacy del antiguo) puede no funcionar bien para algún caso límite
 // Ej: is1->[a,b], is2->[a], devuelve 1, aunque podrían ser 2 si se coge primero is2
 // Esto se puede resolver con algoritmos como maximum matching.
-export const EV_ZENHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN: IEvent = {
-    id: 'EV_ZENHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN',
-    moreInfo: {
+export const EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN: IEvent = {
+    id: 'EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN',
+    info: {
         title: 'ZenHub Issues with Different Branches',
         description:
-            'Number of ZenHub issues in the specified columns that contribute at least one branch not already seen in previous matching issues.',
+            'GitHub issues in the specified ZenHub columns that link at least one branch not already linked by a previous issue.',
         example:
-            'If columns is ["In Progress"] with issues is1->[a], is2->[b], the metric value would be 2.',
+            'If columns is ["In Progress"], from #1 (feat/a), #2 (feat/a) and #3 (feat/b), all In Progress, the event returns #1 and #3.',
     },
-    fetcherIds: ['FT_GQL_ZENHUB_ISSUES', 'FT_GQL_GITHUB_ISSUES'],
+    fetcherIds: ['FT_SNAP_GQL_ZENHUB_ISSUES', 'FT_SNAP_GQL_GITHUB_ISSUES'],
     processConfigSchema: z.object({
         columns: columnsSchema,
     }),
@@ -179,16 +183,16 @@ export const EV_ZENHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN: IEvent = {
     },
 };
 
-export const EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER: IEvent = {
-    id: 'EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER',
-    moreInfo: {
+export const EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER: IEvent = {
+    id: 'EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER',
+    info: {
         title: 'ZenHub Issues by Column Assigned to Member Filtered by Update Date',
         description:
-            'Number of ZenHub issues in the specified columns assigned to a specific member whose updatedAt timestamp falls within the current period window.',
+            'Issues in the specified ZenHub columns, assigned to the specified member and updated within the current period window.',
         example:
-            'If columns is ["Closed", "Done"] and the member updated 3 issues during the current week, the metric value would be 3.',
+            'With a weekly window, if columns is ["Done"] and username is "alice", from #1 (Done, alice, updated this week), #2 (Done, alice, updated last week) and #3 (Done, bob, updated this week) the event returns #1.',
     },
-    fetcherIds: ['FT_GQL_ZENHUB_ISSUES'],
+    fetcherIds: ['FT_SNAP_GQL_ZENHUB_ISSUES'],
     processConfigSchema: z.object({
         columns: columnsSchema,
         username: usernameSchema,

@@ -4,7 +4,7 @@ import { IFetch } from './fetch.js';
 
 export interface IEvent {
     id: string;
-    moreInfo: {
+    info: {
         title: string;
         description: string;
         example: string;
