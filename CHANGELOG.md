@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.0](https://github.com/governify-next/computer/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* **events:** serialize event config to JSON schema ([70f9746](https://github.com/governify-next/computer/commit/70f9746f9be737b37b9ad1705f7f7372c35f81cb))
+* **events:** serialize event config to JSON schema ([25b8b11](https://github.com/governify-next/computer/commit/25b8b11aac520a042fb936a2eea31590af16740b))
+* implement GitLab events ([604d90a](https://github.com/governify-next/computer/commit/604d90a2b9c844a3c150ae583fef2f1005d525c7))
+* implement GitLab events ([9ff5526](https://github.com/governify-next/computer/commit/9ff552692a9c75e388f00170828c56ba838db2b1))
+* new release ([df91616](https://github.com/governify-next/computer/commit/df916163b58f0382b0712176146416c1c278a3a3))
+* restore Github ProjectV2 historical events ([0cdcfc2](https://github.com/governify-next/computer/commit/0cdcfc2d27be2e2c748b0862fca22399218a2ce6))
+
+
+### Bug Fixes
+
+* ensure fetchServiceToken is awaited before starting the server ([5a8f69b](https://github.com/governify-next/computer/commit/5a8f69bf4725c669d9a86fb3c4b4dffe109f0de0))
+* unify authentication scheme to BearerAuth across API endpoints ([ad1a073](https://github.com/governify-next/computer/commit/ad1a073cac286ae21f7e790d1fce226b65f23cb2))
+
 ## [1.2.0](https://github.com/governify-next/computer/compare/v1.1.1...v1.2.0) (2026-09-29)
 
 
