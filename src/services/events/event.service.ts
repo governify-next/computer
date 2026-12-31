@@ -1,4 +1,4 @@
-import { ZodError } from 'zod';
+import { z, ZodError } from 'zod';
 import { IEvent } from '../../types/event.js';
 import { IWindow } from '../../types/window.js';
 import { IFetch } from '../../types/fetch.js';
@@ -126,6 +126,7 @@ export const validateEvent = async (
     eventId: string,
     fetcherConfigs?: IFetcherConfig[],
     processConfig?: Record<string, unknown>,
+    isPartial = false,
 ): Promise<EventValidationResponse> => {
     const event = getEventById(eventId);
     if (!event) {
@@ -150,17 +151,28 @@ export const validateEvent = async (
                 error: `Missing fetcherConfig for fetcherIds: ${fetcherIdsNotFound.join(', ')}`,
             };
         }
+        const unexpectedFetcherIds = fetcherConfigs
+            .map(({ fetcherId }) => fetcherId)
+            .filter((fetcherId) => !event.fetcherIds.includes(fetcherId));
+        if (unexpectedFetcherIds.length > 0) {
+            return {
+                valid: false,
+                error: `Event ${eventId} does not use fetcherIds: ${unexpectedFetcherIds.join(', ')}`,
+            };
+        }
         for (const fetcherId of event.fetcherIds) {
             const fetcherConfig = fetcherConfigs.find((fc) => fc.fetcherId === fetcherId)!;
             try {
                 const validationResponse = await fetcherIntegrations.validateFetcher(
                     fetcherConfig.fetcherId,
                     fetcherConfig.fetcherConfig,
+                    isPartial,
                 );
                 if (!validationResponse.data.valid) {
-                    const issues = Array.isArray(validationResponse.data.issues)
-                        ? (validationResponse.data.issues as ZodError['issues'])
-                        : [];
+                    if (!validationResponse.data.issues) {
+                        return { valid: false, error: validationResponse.data.error };
+                    }
+                    const issues = validationResponse.data.issues as ZodError['issues'];
                     fetcherConfigIssues.push(
                         ...issues.map((issue) => ({ issue, fetcherId: fetcherConfig.fetcherId })),
                     );
@@ -180,8 +192,11 @@ export const validateEvent = async (
         }
     }
     if (processConfig) {
+        const schema = isPartial
+            ? z.strictObject(event.processConfigSchema.shape).partial()
+            : event.processConfigSchema;
         try {
-            event.processConfigSchema.parse(processConfig);
+            schema.parse(processConfig);
         } catch (error) {
             if (error instanceof ZodError) {
                 processConfigIssues = error.issues;

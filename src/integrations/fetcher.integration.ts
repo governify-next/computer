@@ -21,14 +21,18 @@ export const checkHealth = async (): Promise<boolean> => {
 export const validateFetcher = async (
     fetcherId: string,
     fetcherConfig: Record<string, unknown>,
+    isPartial = false,
 ) => {
-    const response = await fetch(`${FETCHER_SERVICE_URL}/api/v1/fetchers/${fetcherId}/validate`, {
-        method: 'POST',
-        headers: getServiceHeaders(),
-        body: JSON.stringify({
-            fetcherConfig: fetcherConfig,
-        }),
-    });
+    const response = await fetch(
+        `${FETCHER_SERVICE_URL}/api/v1/fetchers/${fetcherId}/validate?partial=${isPartial}`,
+        {
+            method: 'POST',
+            headers: getServiceHeaders(),
+            body: JSON.stringify({
+                fetcherConfig: fetcherConfig,
+            }),
+        },
+    );
     const result = await response.json();
 
     if (!result.success) throw new ExternalServiceError(`Fetcher configuration validation failed`);

@@ -208,6 +208,7 @@ paths:
     /api/v1/events/{eventId}/validate:
         parameters:
             - $ref: '#/components/parameters/eventId'
+            - $ref: '#/components/parameters/partial'
         post:
             security:
                 - BearerAuth: []
@@ -217,8 +218,9 @@ paths:
             operationId: validateEvent
             description: |
                 Checks whether the event exists and validates any supplied fetcher and process
-                configurations. An unknown `eventId` is reported in the successful response as
-                `valid: false`.
+                configurations. When `fetcherConfigs` is supplied, it must contain exactly the
+                fetchers used by the event. An unknown `eventId` is reported in the successful
+                response as `valid: false`.
 
                 Accepts a service token or a user token with the `SUPERADMIN` system role.
             requestBody:
@@ -372,6 +374,17 @@ components:
             schema:
                 type: string
                 example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
+        partial:
+            name: partial
+            in: query
+            required: false
+            description: |
+                If true, accepts a partial configuration: every field becomes optional, the supplied
+                ones must match the event's and fetchers' schema and unknown fields are rejected.
+            schema:
+                type: boolean
+                default: false
+                example: false
         expand:
             name: expand
             in: query

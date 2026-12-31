@@ -63,8 +63,14 @@ export const validateEvent = async (req: Request, res: Response, next: NextFunct
     try {
         const { eventId } = req.params;
         const { fetcherConfigs, processConfig } = req.body;
+        const isPartial = req.query.partial === 'true';
 
-        const result = await eventService.validateEvent(eventId, fetcherConfigs, processConfig);
+        const result = await eventService.validateEvent(
+            eventId,
+            fetcherConfigs,
+            processConfig,
+            isPartial,
+        );
         if (!result.valid) {
             return sendSuccess(res, {
                 data: result,

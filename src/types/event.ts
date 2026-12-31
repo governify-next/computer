@@ -10,7 +10,7 @@ export interface IEvent {
         example: string;
     };
     fetcherIds: string[];
-    processConfigSchema: z.ZodTypeAny;
+    processConfigSchema: z.ZodObject;
     process(
         date: Date,
         window: IWindow,
