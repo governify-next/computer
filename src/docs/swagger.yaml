@@ -379,8 +379,9 @@ components:
             in: query
             required: false
             description: |
-                If true, accepts a partial configuration: every field becomes optional, the supplied
-                ones must match the event's and fetchers' schema and unknown fields are rejected.
+                If true, accepts a partial configuration: every field becomes optional and the
+                supplied ones must match the event's and fetchers' schema. Unknown fields are always
+                rejected.
             schema:
                 type: boolean
                 default: false

@@ -43,6 +43,21 @@ describe('partial event config validation', () => {
         });
     });
 
+    it('rejects an unknown field in a complete config', async () => {
+        const config = { columns: ['In Progress'], status: 'OPEN', type: 'Task' };
+
+        expect(await eventService.validateEvent(eventId, undefined, config)).toEqual({
+            valid: true,
+        });
+        expect(
+            await eventService.validateEvent(eventId, undefined, { ...config, usernme: 'alice' }),
+        ).toMatchObject({
+            valid: false,
+            error: 'Invalid processConfig',
+            issues: [{ source: 'processConfig', keys: ['usernme'] }],
+        });
+    });
+
     it.each([
         ['missing', () => [], 'Missing fetcherConfig for fetcherIds: '],
         [

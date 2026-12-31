@@ -194,7 +194,7 @@ export const validateEvent = async (
     if (processConfig) {
         const schema = isPartial
             ? z.strictObject(event.processConfigSchema.shape).partial()
-            : event.processConfigSchema;
+            : event.processConfigSchema.strict();
         try {
             schema.parse(processConfig);
         } catch (error) {
